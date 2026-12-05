@@ -5,6 +5,11 @@ will lock, rewrite or break a table that already has rows in it. The findings
 come back as a pull request comment, as inline annotations, and as a run kept
 on your pgguard account.
 
+👉 **Test any `.sql` migration free in your browser (no signup):** [pgguard.vercel.app](https://pgguard.vercel.app)
+
+- **Browser sandbox & 1 repository:** Free
+- **Unlimited repositories & team scan history:** $29/mo at [pgguard.vercel.app](https://pgguard.vercel.app)
+
 ```yaml
 name: pgguard
 on: pull_request
@@ -17,11 +22,10 @@ jobs:
       pull-requests: write
     steps:
       - uses: actions/checkout@v4
-      - uses: pm679534-commits/pgguard-action@v1
+      - uses: pm679534-commits/pgguard-action@v1.0.0
         with:
           paths: db/migrate
           token: ${{ secrets.PGGUARD_TOKEN }}
-```
 
 The job fails when a finding reaches `fail-on`, which defaults to `high`.
 
