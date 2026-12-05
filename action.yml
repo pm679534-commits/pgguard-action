@@ -1,0 +1,74 @@
+name: pgguard
+description: Catch dangerous Postgres migrations before they reach production
+author: pgguard
+
+branding:
+  icon: shield
+  color: green
+
+inputs:
+  token:
+    description: >-
+      Ingest token from your pgguard account, as the secret PGGUARD_TOKEN.
+      Create one on the Repositories page at https://pgguard.vercel.app.
+    required: true
+  paths:
+    description: >-
+      Space-separated files or directories to read. Ignored on a pull request
+      unless changed-files-only is false.
+    required: false
+    default: '.'
+  fail-on:
+    description: >-
+      Fail the job when a finding reaches this severity: low, medium, high,
+      critical, or never to always succeed.
+    required: false
+    default: high
+  changed-files-only:
+    description: >-
+      On a pull request, send only the migration files the pull request
+      touches. Set to false to send everything under paths on every run.
+    required: false
+    default: 'true'
+  comment:
+    description: Post the findings as a pull request comment, updated in place.
+    required: false
+    default: 'true'
+  annotate:
+    description: Emit inline annotations on the changed lines.
+    required: false
+    default: 'true'
+  disable:
+    description: Comma-separated rule ids to skip, for example PG005,PG014.
+    required: false
+    default: ''
+  working-directory:
+    description: Directory to read from, relative to the repository root.
+    required: false
+    default: '.'
+  api-url:
+    description: Where the migrations are sent. Change it only for a self-hosted pgguard.
+    required: false
+    default: https://pgguard.vercel.app
+  github-token:
+    description: Token used to read pull request files and post the comment.
+    required: false
+    default: ${{ github.token }}
+
+outputs:
+  passed:
+    description: '"true" when nothing reached the fail-on threshold.'
+  total:
+    description: Total number of findings.
+  critical:
+    description: Number of critical findings.
+  high:
+    description: Number of high findings.
+  files-scanned:
+    description: Number of migration files read.
+  run-url:
+    description: The run on pgguard, where the whole report is kept.
+
+runs:
+  using: node20
+  main: run.mjs
