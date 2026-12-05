@@ -26,6 +26,7 @@ jobs:
         with:
           paths: db/migrate
           token: ${{ secrets.PGGUARD_TOKEN }}
+```
 
 The job fails when a finding reaches `fail-on`, which defaults to `high`.
 
@@ -70,3 +71,4 @@ and are read as such.
 
 The rules, what each one catches and how to rewrite it:
 [pgguard.vercel.app/rules](https://pgguard.vercel.app/rules).
+          
