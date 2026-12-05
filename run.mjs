@@ -7,7 +7,7 @@
  * the outputs. It holds no rules and makes no judgement of its own -- the
  * reading happens at https://pgguard.vercel.app, against your account.
  *
- * Zero dependencies: Node 20's fetch and nothing else.
+ * Zero dependencies: the runtime's own fetch and nothing else.
  */
 import fs from 'node:fs';
 import path from 'node:path';

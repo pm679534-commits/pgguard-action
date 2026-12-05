@@ -70,5 +70,5 @@ outputs:
     description: The run on pgguard, where the whole report is kept.
 
 runs:
-  using: node20
+  using: node24
   main: run.mjs
